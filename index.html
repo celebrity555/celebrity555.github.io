@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071948">
+<meta name="description" content="celebrity555 的像素湖畔。摸摸猫，打开电脑，读一篇开发手记。">
+<title>湖畔实验室 · celebrity555</title>
+<link rel="icon" href="assets/cat.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lake.css">
+<script src="lake.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 4h3v3H4zM17 4h3v3h-3zM4 17h3v3H4zM17 17h3v3h-3zM9 7h6v2h2v6h-2v2H9v-2H7V9h2z"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M9 2h4v2h-2v3H9v4h2v3h3v2h5v-2h3v3h-2v2h-3v2H8v-2H5v-3H3V8h2V5h4zM17 2h2v3h3v2h-3v3h-2V7h-3V5h3z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3h3v2h3v2h3v2h3v2h3v2h-3v2h-3v2h-3v2H9v2H6z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 5h2V4h3V3h2v16H7v1H5v1H2zm9-2h2v1h2v1h1v16h-2v-1h-2v-1h-1zm7 1h2V3h3v16h-2v1h-3z"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 5h2V3h7v2h2v4h3v2h2v6h-2v2H3v-2H1v-6h2V9h4zm2 5v1H5v2H3v3h18v-3h-2v-2h-3V7h-2V5h-3v2H9z" fill-rule="evenodd"/></symbol>
+</defs></svg>
+<main id="lake" aria-label="湖畔实验室">
+  <div id="world">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/mobile-night.webp"><img class="sky" src="assets/night.webp" alt=""></picture>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/mobile-day.webp"><img class="sky bright" src="assets/day.webp" alt=""></picture>
+    <div class="haze"></div>
+    <canvas aria-hidden="true"></canvas>
+    <button class="spot" data-place="cabin" style="--x:15;--y:51;--mx:18;--my:48;--lift:10;--ml:6"><span>小屋手记</span></button>
+    <button class="spot" data-place="hill" style="--x:52;--y:45;--mx:52;--my:43;--lift:4;--ml:3"><span>远山</span></button>
+    <button class="spot" data-place="ideas" style="--x:71;--y:21;--mx:77;--my:28;--lift:9;--ml:5"><span>灵感</span></button>
+    <button class="spot" data-place="book" style="--x:55;--y:74;--mx:28;--my:70;--lift:7;--ml:4"><span>笔记</span></button>
+    <button class="spot cat" data-place="cat" style="--x:71;--y:71;--mx:56;--my:68;--lift:11;--ml:6"><span>摸摸猫</span></button>
+    <button class="spot" data-place="work" style="--x:88;--y:70;--mx:84;--my:68;--lift:8;--ml:5"><span>项目</span></button>
+    <div id="bubble" role="status" hidden></div>
+  </div>
+  <header>
+    <a class="identity" href="https://github.com/celebrity555" target="_blank" rel="noopener"><img src="assets/cat.svg" width="33" height="33" alt="">celebrity555</a>
+    <nav aria-label="场景设置">
+      <button id="light" aria-label="切换昼夜"><svg><use href="#sun"/></svg></button>
+      <button id="weather" aria-label="切换天气"><svg><use href="#cloud"/></svg></button>
+      <button id="motion" aria-label="暂停动画"><svg><use href="#pause"/></svg></button>
+    </nav>
+  </header>
+  <div class="intro">
+    <h1>湖畔实验室<span aria-hidden="true"></span></h1>
+    <p>可以失败，先试试看。</p>
+  </div>
+  <footer>
+    <button id="guide"><svg><use href="#map"/></svg>探索地图</button>
+    <div class="clock"><b id="season"></b><time></time></div>
+  </footer>
+  <div id="toast" role="status" hidden></div>
+</main>
+<dialog aria-labelledby="title">
+  <div class="window"><header><span id="eyebrow"></span><button id="close" aria-label="关闭">×</button></header>
+  <article><h2 id="title"></h2><div id="body"></div></article></div>
+</dialog>
+<template id="work">
+  <p>在我电脑上明明能跑，怎么换个文件夹就坏了？</p>
+  <p>这个零依赖工具会把项目复制到不同名字的临时目录，执行你指定的命令，再一点点删掉目录名里的字符，看看谁能让错误重现。</p>
+  <div class="example"><code>project中文 练习 #1 (副本)🎄</code><div>↓ &nbsp; 逐字缩短，保留同一个报错</div><code>project<mark>#</mark></code></div>
+  <p>下载项目，进入解压后的目录。在 Node.js 20 或更高版本里分别试试这两条命令。</p>
+  <pre>node bin/womm.mjs demo
+node bin/womm.mjs demo --fixed</pre>
+  <p>第一次会故意报错，第二次会展示修复后的结果。测试自己的项目时，只运行可信命令。</p>
+  <a class="action" href="https://github.com/celebrity555/works-on-my-machine">打开 GitHub 项目 ↗</a>
+  <a href="https://github.com/celebrity555/works-on-my-machine/blob/main/README.zh-CN.md">中文指南 ↗</a>
+</template>
+<template id="cabin">
+  <p class="lead">用来找路径问题的工具，自己先栽在了中文路径上。</p>
+  <p>刚把 Works On My Machine 放到 GitHub 上，Windows 的 Node.js 22 就报了 <code>ENOENT</code>。同样的测试，在 Windows 的 20 和 24 上都能通过。</p>
+  <p>最开始怀疑是启动命令出了问题。我让子进程继承工作目录，结果连切换目录都失败了。这一次，程序还没来得及启动。</p>
+  <p>后来换了顺序。先把项目复制到名字简单的临时目录，再把它改成要测的名字，检查目录确实存在，最后才运行命令。</p>
+  <p>这次，Windows 的三个版本都通过了。我还留下一条新测试，让子进程自己说出所在的文件夹，确认它读得到相对路径下的文件。</p>
+  <a href="https://github.com/celebrity555/works-on-my-machine/commit/da9e1bd30affad096fdcefc871c42ec29fff0824">看看这次改了哪几行 ↗</a>
+</template>
+<template id="book">
+  <p>如果只改目录名，哪个字符会让这一行找不到插件？</p>
+  <pre>project中文 练习 #1 (副本)🎄/plugin.mjs</pre>
+  <div class="choices"><button data-guess="zh">中文</button><button data-guess="space">空格</button><button data-guess="hash">井号 #</button><button data-guess="tree">🎄</button></div>
+  <div id="answer" aria-live="polite">选一个，看看实验记录。</div>
+  <details><summary>笔记二 · 怎么判断一次失败值得相信？</summary>
+  <p>先让普通目录下的命令通过。失败后，原样再跑一次。缩短名字时，要核对错误码和日志特征。最后重新检查普通目录，避免把偶发失败当成路径问题。</p></details>
+</template>
+<template id="ideas">
+  <p>还在构思的两个小工具。点开一颗星，看看最想解决的问题。</p>
+  <details open><summary>✦　让旧教程跟上新版本</summary><p>看到一半，菜单里找不到视频里的按钮了。能不能把新版的位置贴在视频的那个时间点？一条勘误就能帮到后来的人。</p></details>
+  <details><summary>✦　给环境差异拍一张快照</summary><p>昨天能跑，今天报错。想对比两次运行时的版本、时区和语言设置，把最值得排查的变化先列出来。记录只留在本机。</p></details>
+</template>
+<template id="hill">
+  <p class="lead">从湖面再往远处看，山的颜色一层比一层浅。</p>
+  <p>这里藏着一张写给湖北英山的像素明信片。大别山南麓的茶园沿着山坡铺开，山间的云雾养出了英山云雾茶。</p>
+  <p>画里的湖是想象的。试着切换昼夜，看看同一片山在晨光和月色里有什么不同。</p>
+  <button class="action" id="change">换个时间看山</button>
+  <a href="https://nyt.hubei.gov.cn/bmdt/yw/szdt/202601/t20260121_5860218_slh.shtml">读一读英山的茶园 ↗</a>
+</template>
+<noscript>请启用 JavaScript 探索场景。<a href="https://github.com/celebrity555">访问 GitHub</a></noscript>
+</body>
+</html>
